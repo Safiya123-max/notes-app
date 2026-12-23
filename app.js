@@ -25,7 +25,7 @@ createBtn.onclick = async function () {
 
     const title = inputElement.value.trim()
 
-    const response = await fetch('https://9342-151-250-233-151.ngrok-free.app/add-note', {
+    const response = await fetch('https://a878-151-250-233-151.ngrok-free.app/add-note', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
