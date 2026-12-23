@@ -64,21 +64,7 @@ const person = {
 }
 */    
 
-notes = [
-    {
-        title: 'Выкинуть мусор',
-        completed: false
-    },
-    {
-        title: 'Помыть посуду',
-        completed: true
-    },
-    {
-        title: 'Сходить в магазин',
-        completed: false
-    }
-
-] // объект
+notes = [] // объект
 
 function render() {
     listElement.innerHTML = ''
