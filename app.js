@@ -18,20 +18,20 @@ function render() {
 }
 render()
 
-createBtn.onclick = function () {
+createBtn.onclick = async function () {
     if (inputElement.value.trim().length === 0) {
         return
     }
 
     const title = inputElement.value.trim()
 
-    const response = await fetch('https://ТВОЙ_СЕРВЕР/add-note', {
+    const response = await fetch('https://9342-151-250-233-151.ngrok-free.app/add-note', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-            tg_id: tg.initDataUnsafe.user.id,
+            tg_id: window.Telegram.WebApp.initDataUnsafe.user.id,
             title: title
         })
     })
@@ -40,12 +40,12 @@ createBtn.onclick = function () {
         alert('Ошибка при добавлении заметки')
         return
     }
-  
-    const newNotes = {
-        title: inputElement.value,
-        completed: false,
-    }
-    notes.push(newNotes)
+
+    notes.push({
+        title: title,
+        completed: false
+    })
+
     render()
     inputElement.value = ''
 }
