@@ -1,5 +1,6 @@
 const tg = window.Telegram.WebApp
 tg.ready()
+alert('JS работает')
 
 const inputElement = document.getElementById('title')
 const createBtn = document.getElementById('create')
