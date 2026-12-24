@@ -29,9 +29,11 @@ function render() {
     if (notes.length === 0) {
         listElement.innerHTML = '<p>Нет элементов</p>'
     }
-    for (let i = 0; i < notes.length; i++) {
+     for (let i = 0; i < notes.length; i++) {
         listElement.insertAdjacentHTML('beforeend', getNoteTemplate(notes[i], i))  
     }
+}
+
 loadNotes()
 
 createBtn.onclick = async function () {
