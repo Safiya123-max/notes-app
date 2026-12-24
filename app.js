@@ -7,6 +7,22 @@ const listElement = document.getElementById('list')
 
 notes = [] // объект
 
+async function loadNotes() {
+    const tg_id = tg.initDataUnsafe.user.id
+
+    const response = await fetch(
+        ` https://ad69-151-250-233-151.ngrok-free.app/get_notes/${tg_id}`,
+        {
+            headers: {
+                'ngrok-skip-browser-warning': 'true'
+            }
+        }
+    )
+
+    notes = await response.json()
+    render()
+}
+
 function render() {
     listElement.innerHTML = ''
     if (notes.length === 0) {
@@ -15,8 +31,7 @@ function render() {
     for (let i = 0; i < notes.length; i++) {
         listElement.insertAdjacentHTML('beforeend', getNoteTemplate(notes[i], i))  
     }
-}
-render()
+loadNotes()
 
 createBtn.onclick = async function () {
     if (inputElement.value.trim().length === 0) {
@@ -25,7 +40,7 @@ createBtn.onclick = async function () {
 
     const title = inputElement.value.trim()
 
-    const response = await fetch('https://a878-151-250-233-151.ngrok-free.app/add_note', {
+    const response = await fetch(' https://ad69-151-250-233-151.ngrok-free.app/add_note', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
