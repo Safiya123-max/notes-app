@@ -12,7 +12,7 @@ async function loadNotes() {
     const tg_id = tg.initDataUnsafe.user.id
 
     const response = await fetch(
-        `https://ad69-151-250-233-151.ngrok-free.app/get_notes/${tg_id}`,
+        `https://b615-151-250-233-151.ngrok-free.app/get_notes/${tg_id}`,
         {
             headers: {
                 'ngrok-skip-browser-warning': 'true'
@@ -43,7 +43,7 @@ createBtn.onclick = async function () {
 
     const title = inputElement.value.trim()
 
-    const response = await fetch('https://ad69-151-250-233-151.ngrok-free.app/add_note', {
+    const response = await fetch('https://b615-151-250-233-151.ngrok-free.app/add_note', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
