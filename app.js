@@ -43,7 +43,7 @@ createBtn.onclick = async function () {
 
     const title = inputElement.value.trim()
 
-    const response = await fetch(`${url}/add_note`, { {
+    const response = await fetch(`${url}/add_note`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
