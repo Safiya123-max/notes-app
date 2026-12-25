@@ -77,8 +77,9 @@ listElement.onclick = async function (event) {
             notes[index].completed = !notes[index].completed
         } else if (type === 'remove') {
             const note_id = notes[index].note_id
+            const tg_id = tg.initDataUnsafe.user.id
 
-            const response = await fetch(`${url}/delete_note/${note_id}`, {
+            const response = await fetch(`${url}/delete_note/${tg_id}/${note_id}`, {
                 method: 'DELETE'
             })
 
