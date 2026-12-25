@@ -68,7 +68,7 @@ createBtn.onclick = async function () {
     inputElement.value = ''
 }
 
-listElement.onclick = function (event) {
+listElement.onclick = async function (event) {
     if (event.target.dataset.index) {
         const index = Number(event.target.dataset.index)
         const type = event.target.dataset.type
@@ -76,8 +76,19 @@ listElement.onclick = function (event) {
         if (type === 'toggle') {
             notes[index].completed = !notes[index].completed
         } else if (type === 'remove') {
-            notes.splice(index, 1)
+            const note_id = notes[index].note_id
+
+            const response = await fetch(`${url}/delete_note/${note_id}`, {
+                method: 'DELETE'
+            })
+
+            if (!response.ok) {
+            alert('Ошибка при удалении')
+            return
         }
+
+    notes.splice(index, 1)
+}
 
         render()
     }
