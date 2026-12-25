@@ -12,7 +12,7 @@ async function loadNotes() {
     const tg_id = tg.initDataUnsafe.user.id
 
     const response = await fetch(
-        `{url}/get_notes/${tg_id}`,
+        `${url}/get_notes/${tg_id}`,
         {
             headers: {
                 'ngrok-skip-browser-warning': 'true'
@@ -43,7 +43,7 @@ createBtn.onclick = async function () {
 
     const title = inputElement.value.trim()
 
-    const response = await fetch('{url}/add_note', {
+    const response = await fetch('${url}/add_note', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
